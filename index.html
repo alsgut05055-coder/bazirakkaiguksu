@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>포트폴리오</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f5f6fa; }
+    header { background:#6c63ff; color:white; padding:20px; text-align:center; }
+    nav ul { display:flex; justify-content:center; gap:20px; list-style:none; padding:10px; margin:0; background:white; }
+    nav a { text-decoration:none; color:#333; }
+    section { padding:30px; margin:20px; background:white; border-radius:10px; }
+    h2 { border-bottom:1px solid #ddd; padding-bottom:10px; }
+    .hidden { display:none; }
+    button { margin-top:10px; padding:8px; }
+  </style>
+</head>
+
+<body>
+
+<header id="header">
+  <h1>나의 포트폴리오</h1>
+</header>
+
+<nav id="nav">
+  <ul>
+    <li><a href="#about">자기소개</a></li>
+    <li><a href="#activities">활동</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<!-- 자기소개 -->
+<section id="about">
+  <h2>자기소개</h2>
+  <p id="aboutText">여기에 자기소개 내용을 작성하세요.</p>
+</section>
+
+<!-- 활동 -->
+<section id="activities">
+  <h2>주요 교내외 활동</h2>
+  <ul id="activityList">
+    <li>활동을 추가하세요</li>
+  </ul>
+</section>
+
+<!-- 프로젝트 -->
+<section id="projects">
+  <h2>프로젝트 경험</h2>
+
+  <div id="projectList">
+    <article id="project-1">
+      <h3>프로젝트 제목</h3>
+      <p>프로젝트 설명을 작성하세요.</p>
+
+      <div id="project-1-images">
+        <p>이미지 들어갈 자리</p>
+      </div>
+
+      <div id="project-1-video">
+        <p>영상 들어갈 자리</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 연락처 -->
+<section id="contact">
+  <h2>연락처</h2>
+  <p id="contactText">이메일: example@email.com</p>
+</section>
+
+<!-- 관리자 로그인 -->
+<section id="admin">
+  <h2>관리자 로그인</h2>
+  <input type="text" id="adminId" placeholder="아이디">
+  <input type="password" id="adminPw" placeholder="비밀번호">
+  <button onclick="login()">로그인</button>
+</section>
+
+<!-- 관리자 패널 -->
+<section id="adminPanel" class="hidden">
+  <h2>관리자 수정</h2>
+
+  <h3>자기소개 수정</h3>
+  <textarea id="editAbout"></textarea>
+  <button onclick="saveAbout()">저장</button>
+
+  <h3>활동 추가</h3>
+  <input id="activityInput" placeholder="활동 내용">
+  <button onclick="addActivity()">추가</button>
+
+  <h3>프로젝트 추가</h3>
+  <input id="projectTitle" placeholder="제목">
+  <textarea id="projectDesc" placeholder="설명"></textarea>
+  <input id="projectImage" placeholder="이미지 URL">
+  <input id="projectVideo" placeholder="영상 URL">
+  <button onclick="addProject()">추가</button>
+</section>
+
+<script>
+  const ADMIN_ID = "qwer1234";
+  const ADMIN_PW = "qwer1234";
+
+  function login() {
+    const id = document.getElementById('adminId').value;
+    const pw = document.getElementById('adminPw').value;
+
+    if(id === ADMIN_ID && pw === ADMIN_PW){
+      document.getElementById('adminPanel').classList.remove('hidden');
+      alert('로그인 성공');
+    } else {
+      alert('로그인 실패');
+    }
+  }
+
+  function saveAbout(){
+    const text = document.getElementById('editAbout').value;
+    document.getElementById('aboutText').innerText = text;
+  }
+
+  function addActivity(){
+    const text = document.getElementById('activityInput').value;
+    if(!text) return;
+
+    const li = document.createElement('li');
+    li.innerText = text;
+    document.getElementById('activityList').appendChild(li);
+  }
+
+  function addProject(){
+    const title = document.getElementById('projectTitle').value;
+    const desc = document.getElementById('projectDesc').value;
+    const img = document.getElementById('projectImage').value;
+    const vid = document.getElementById('projectVideo').value;
+
+    const div = document.createElement('article');
+
+    div.innerHTML = `
+      <h3>${title}</h3>
+      <p>${desc}</p>
+      ${img ? `<img src="${img}" width="200">` : ""}
+      ${vid ? `<br><iframe width="300" src="${vid}"></iframe>` : ""}
+    `;
+
+    document.getElementById('projectList').appendChild(div);
+  }
+</script>
+
+</body>
+</html>
